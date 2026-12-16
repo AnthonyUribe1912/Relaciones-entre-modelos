@@ -28,6 +28,11 @@ public class PartidaService {
 
     //GUARDAR
     public Partida guardar(Partida partida){
+        if (partida.getEquipoLocal() != null
+                && partida.getEquipoVisitante() != null
+                && partida.getEquipoLocal().getId() == partida.getEquipoVisitante().getId()) {
+            throw new IllegalArgumentException("El equipo local y visitante deben ser distintos.");
+        }
         return partidaRepository.save(partida);
     }
 

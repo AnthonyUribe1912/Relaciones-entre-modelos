@@ -26,6 +26,8 @@
         <!-- Si el id es 0 es nuevo; si no, se está editando -->
         <h1 th:text="${partida.id == 0} ? 'Nueva partida' : 'Editar partida'">Partidas</h1>
 
+        <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
         <form th:action="@{/partidas/guardar}" th:object="${partida}" method="post">
 
             <!-- Oculto: 0 = crear, otro valor = actualizar -->
@@ -39,6 +41,42 @@
             <div class="mb-3">
                 <label class="form-label">Resultado</label>
                 <input type="text" class="form-control" th:field="*{resultado}" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="torneo" class="form-label">Torneo</label>
+                <select id="torneo" name="torneoId" class="form-select" required>
+                    <option value="">Selecciona un torneo</option>
+                    <option th:each="op : ${torneos}"
+                            th:value="${op.id}"
+                            th:text="${op.nombre}"
+                            th:selected="${partida.torneo != null and op.id == partida.torneo.id}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="equipoLocal" class="form-label">Equipo local</label>
+                <select id="equipoLocal" name="equipoLocalId" class="form-select" required>
+                    <option value="">Selecciona el equipo local</option>
+                    <option th:each="op : ${equipos}"
+                            th:value="${op.id}"
+                            th:text="${op.nombre}"
+                            th:selected="${partida.equipoLocal != null and op.id == partida.equipoLocal.id}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="equipoVisitante" class="form-label">Equipo visitante</label>
+                <select id="equipoVisitante" name="equipoVisitanteId" class="form-select" required>
+                    <option value="">Selecciona el equipo visitante</option>
+                    <option th:each="op : ${equipos}"
+                            th:value="${op.id}"
+                            th:text="${op.nombre}"
+                            th:selected="${partida.equipoVisitante != null and op.id == partida.equipoVisitante.id}">
+                    </option>
+                </select>
             </div>
 
             <button type="submit" class="btn btn-primary">Guardar</button>
